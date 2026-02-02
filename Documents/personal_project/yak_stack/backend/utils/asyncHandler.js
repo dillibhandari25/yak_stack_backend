@@ -1,0 +1,20 @@
+const asyncHandler = (requestHandler) => {
+ return (req, res, next) => {
+    Promise.resolve(requestHandler(req, res, next)).catch((error) =>
+      next(error)
+    );
+  };
+};
+
+export { asyncHandler }
+
+// const asyncHandler = (fn) => async (req, res, next) => {
+//   try {
+//     await fun(req, res, next);
+//   } catch (e) {
+//     res.status(e.code || 500).json({
+//       success: false,
+//       message: e.message,
+//     });
+//   }
+// };
